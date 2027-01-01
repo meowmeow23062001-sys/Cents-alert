@@ -35,7 +35,7 @@ def parse(html):
             continue
         if KEYWORD.lower() not in text.lower():
             continue
-        if OPEN.search(text) and not SHUT.search(text):
+        if any(c.isdigit() and int(c) > 0 for c in cells) or (OPEN.search(text) and not SHUT.search(text)):
             key = " | ".join(c for c in cells if c and not c.isdigit())
             found[key] = text
     return total, found
